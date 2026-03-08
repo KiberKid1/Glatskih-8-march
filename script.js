@@ -2,8 +2,7 @@ let compliments = [
     "Ты самая добрая!",
     "Ты невероятная!",
     "Ты вдохновляешь!",
-    "Ты делаешь каждый день лучше!",
-    "Ты такая свинья"
+    "Ты делаешь каждый день лучше!"
 ];
 
 function generate() {
@@ -25,4 +24,5 @@ function createConfetti() {
         conf.style.animationDuration = (Math.random() * 3 + 2) + "s";
         document.body.appendChild(conf);
     }
+
 }
