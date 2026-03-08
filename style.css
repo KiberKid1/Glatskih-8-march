@@ -1,0 +1,126 @@
+/* style.css */
+
+/* 1. Основные настройки страницы и шрифты */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Красивый весенний градиент на фоне */
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Чтобы конфетти не создавало полосы прокрутки */
+}
+
+/* 2. Стиль заголовка */
+h1 {
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 3. Контейнер для ввода данных (визуальная карточка) */
+/* Мы стилизуем элементы ввода так, чтобы они выглядели аккуратно */
+input, select {
+    padding: 12px 20px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    width: 250px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+input:focus, select:focus {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* 4. Кнопка "Создать" */
+button {
+    padding: 12px 30px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 25px;
+    background-color: #ff4b6a; /* Яркий цвет кнопки */
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 75, 106, 0.4);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #ff2e53;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 75, 106, 0.6);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* 5. Блок с результатом (поздравлением) */
+#output {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    color: #d6336c;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    min-width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    opacity: 0; /* Скрыт по умолчанию */
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+/* Класс, который можно добавить через JS для плавного появления, 
+   но пока оставим просто стилизацию текста */
+#output:not(:empty) {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 6. Стили для КОНФЕТТИ (самое важное!) */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    top: -10px; /* Начинаем падение сверху за экраном */
+    z-index: 9999; /* Поверх всего */
+    border-radius: 2px;
+    /* Анимация падения */
+    animation: fall linear forwards;
+}
+
+/* Разные цвета для конфетти (используем псевдо-классы или просто градиент) */
+/* Так как в JS цвета не задаются, зададим их здесь через nth-child для разнообразия */
+.confetti:nth-child(odd) { background-color: #ffeb3b; } /* Желтый */
+.confetti:nth-child(3n) { background-color: #00bcd4; } /* Голубой */
+.confetti:nth-child(4n) { background-color: #e91e63; } /* Розовый */
+.confetti:nth-child(5n) { background-color: #9c27b0; } /* Фиолетовый */
+
+/* Анимация падения */
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg); /* Падает вниз и крутится */
+        opacity: 0;
+    }
+}
